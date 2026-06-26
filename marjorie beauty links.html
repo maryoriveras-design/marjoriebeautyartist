@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Marjorie Beauty Artist</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --cream: #F7F2EC;
+    --blush: #E8C9B8;
+    --rose: #C4866A;
+    --mocha: #7A4F3A;
+    --dark: #2A1A12;
+    --gold: #C9A96E;
+  }
+
+  body {
+    min-height: 100vh;
+    background: var(--dark);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-start;
+    padding: 48px 20px 60px;
+    font-family: 'Jost', sans-serif;
+    position: relative;
+    overflow-x: hidden;
+  }
+
+  /* Ambient background texture */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background:
+      radial-gradient(ellipse 80% 60% at 50% 0%, rgba(196,134,106,0.18) 0%, transparent 70%),
+      radial-gradient(ellipse 60% 40% at 80% 100%, rgba(201,169,110,0.10) 0%, transparent 60%);
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  .container {
+    position: relative;
+    z-index: 1;
+    width: 100%;
+    max-width: 420px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0;
+  }
+
+  /* Avatar */
+  .avatar-wrap {
+    width: 90px;
+    height: 90px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--gold), var(--rose));
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 2.2rem;
+    margin-bottom: 20px;
+    box-shadow: 0 0 0 3px var(--dark), 0 0 0 5px var(--gold);
+  }
+
+  /* Name */
+  .name {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 2rem;
+    font-weight: 300;
+    color: var(--cream);
+    letter-spacing: 0.06em;
+    text-align: center;
+    line-height: 1.1;
+  }
+
+  .name span {
+    display: block;
+    font-family: 'Jost', sans-serif;
+    font-size: 0.72rem;
+    font-weight: 500;
+    letter-spacing: 0.28em;
+    color: var(--gold);
+    text-transform: uppercase;
+    margin-top: 4px;
+  }
+
+  /* Tagline */
+  .tagline {
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    font-size: 0.95rem;
+    color: var(--blush);
+    text-align: center;
+    margin: 14px 0 32px;
+    opacity: 0.85;
+    letter-spacing: 0.02em;
+  }
+
+  /* Divider */
+  .divider {
+    width: 40px;
+    height: 1px;
+    background: var(--gold);
+    opacity: 0.4;
+    margin: 0 auto 32px;
+  }
+
+  /* Buttons */
+  .links {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .btn {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+    padding: 16px 22px;
+    border-radius: 4px;
+    text-decoration: none;
+    font-family: 'Jost', sans-serif;
+    font-size: 0.88rem;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    transition: transform 0.18s ease, box-shadow 0.18s ease;
+    cursor: pointer;
+    border: none;
+  }
+
+  .btn:active { transform: scale(0.98); }
+
+  .btn-primary {
+    background: linear-gradient(135deg, var(--rose), var(--mocha));
+    color: var(--cream);
+    box-shadow: 0 4px 20px rgba(196,134,106,0.3);
+  }
+
+  .btn-primary:hover {
+    box-shadow: 0 6px 28px rgba(196,134,106,0.45);
+    transform: translateY(-1px);
+  }
+
+  .btn-outline {
+    background: transparent;
+    color: var(--cream);
+    border: 1px solid rgba(247,242,236,0.2);
+  }
+
+  .btn-outline:hover {
+    background: rgba(247,242,236,0.05);
+    border-color: rgba(247,242,236,0.4);
+    transform: translateY(-1px);
+  }
+
+  .btn-gold {
+    background: transparent;
+    color: var(--gold);
+    border: 1px solid rgba(201,169,110,0.35);
+  }
+
+  .btn-gold:hover {
+    background: rgba(201,169,110,0.08);
+    border-color: var(--gold);
+    transform: translateY(-1px);
+  }
+
+  .btn-icon { font-size: 1.1rem; }
+  .btn-arrow { font-size: 0.8rem; opacity: 0.5; }
+
+  /* Section label */
+  .section-label {
+    font-family: 'Jost', sans-serif;
+    font-size: 0.65rem;
+    font-weight: 500;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--gold);
+    opacity: 0.6;
+    align-self: flex-start;
+    margin: 24px 0 8px 2px;
+  }
+
+  /* Services pills */
+  .services {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    justify-content: center;
+    margin: 28px 0 0;
+  }
+
+  .pill {
+    font-family: 'Jost', sans-serif;
+    font-size: 0.65rem;
+    font-weight: 400;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--blush);
+    background: rgba(232,201,184,0.08);
+    border: 1px solid rgba(232,201,184,0.15);
+    padding: 5px 14px;
+    border-radius: 20px;
+  }
+
+  /* Footer */
+  .footer {
+    margin-top: 44px;
+    font-size: 0.68rem;
+    letter-spacing: 0.1em;
+    color: rgba(247,242,236,0.2);
+    text-transform: uppercase;
+    text-align: center;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .btn { transition: none; }
+  }
+</style>
+</head>
+<body>
+<div class="container">
+
+  <div class="avatar-wrap">👑</div>
+
+  <h1 class="name">
+    Marjorie
+    <span>Beauty Artist</span>
+  </h1>
+
+  <p class="tagline">Tu belleza no se crea, se revela.</p>
+  <div class="divider"></div>
+
+  <div class="links">
+
+    <p class="section-label">Agenda tu cita</p>
+
+    <a class="btn btn-primary" href="https://wa.me/18297944630?text=Hola%20Marjorie%2C%20quiero%20agendar%20una%20cita%20%F0%9F%91%91" target="_blank">
+      <span><span class="btn-icon">💬</span> &nbsp;Agendar por WhatsApp</span>
+      <span class="btn-arrow">→</span>
+    </a>
+
+    <p class="section-label">Mis servicios</p>
+
+    <a class="btn btn-outline" href="https://wa.me/18297944630?text=Hola%2C%20quiero%20info%20sobre%20Cejas%20y%20Micropigmentaci%C3%B3n" target="_blank">
+      <span><span class="btn-icon">✦</span> &nbsp;Cejas & Micropigmentación</span>
+      <span class="btn-arrow">→</span>
+    </a>
+
+    <a class="btn btn-outline" href="https://wa.me/18297944630?text=Hola%2C%20quiero%20info%20sobre%20Pesta%C3%B1as" target="_blank">
+      <span><span class="btn-icon">✦</span> &nbsp;Pestañas (Lashes)</span>
+      <span class="btn-arrow">→</span>
+    </a>
+
+    <a class="btn btn-outline" href="https://wa.me/18297944630?text=Hola%2C%20quiero%20info%20sobre%20Maquillaje" target="_blank">
+      <span><span class="btn-icon">✦</span> &nbsp;Maquillaje</span>
+      <span class="btn-arrow">→</span>
+    </a>
+
+    <a class="btn btn-outline" href="https://wa.me/18297944630?text=Hola%2C%20quiero%20info%20sobre%20Limpieza%20Facial" target="_blank">
+      <span><span class="btn-icon">✦</span> &nbsp;Limpieza Facial</span>
+      <span class="btn-arrow">→</span>
+    </a>
+
+    <p class="section-label">Portafolio</p>
+
+    <a class="btn btn-gold" href="https://www.instagram.com/marjorie_brows_" target="_blank">
+      <span><span class="btn-icon">📸</span> &nbsp;Ver mis trabajos en Instagram</span>
+      <span class="btn-arrow">→</span>
+    </a>
+
+  </div>
+
+  <div class="services">
+    <span class="pill">Brows</span>
+    <span class="pill">PMU</span>
+    <span class="pill">Lashes</span>
+    <span class="pill">Makeup</span>
+    <span class="pill">Skin Care</span>
+  </div>
+
+  <p class="footer">República Dominicana 🇩🇴 · Venezuela 🇻🇪</p>
+
+</div>
+</body>
+</html>
